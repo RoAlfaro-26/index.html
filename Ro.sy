@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaserCost - Calculadora de Costos Láser</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-white text-slate-800 min-h-screen flex flex-col md:flex-row">
+
+    <aside class="w-full md:w-64 bg-[#F8FAFC] border-b md:border-b-0 md:border-r border-slate-200 p-6 flex flex-col justify-between">
+        <div>
+            <div class="flex items-center gap-3 mb-8">
+                <div class="p-2 bg-blue-100 text-[#3B82F6] rounded-lg">
+                    <i data-lucide="zap" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xl font-bold text-slate-900 tracking-tight">LaserCost</span>
+            </div>
+            
+            <nav class="space-y-2">
+                <button onclick="switchPage('page1')" id="btn-page1" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all text-[#3B82F6] bg-blue-50">
+                    <i data-lucide="layers" class="w-5 h-5"></i> Selector Tecnología
+                </button>
+                <button onclick="switchPage('page2')" id="btn-page2" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all text-slate-600 hover:bg-slate-100">
+                    <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Dashboard Cotización
+                </button>
+                <button onclick="switchPage('page3')" id="btn-page3" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all text-slate-600 hover:bg-slate-100">
+                    <i data-lucide="database" class="w-5 h-5"></i> Gestión Inventario
+                </button>
+                <button onclick="switchPage('page4')" id="btn-page4" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all text-slate-600 hover:bg-slate-100">
+                    <i data-lucide="settings" class="w-5 h-5"></i> Configuración Negocio
+                </button>
+            </nav>
+        </div>
+        <div class="pt-6 border-t border-slate-200 text-xs text-slate-400 hidden md:block">
+            LaserCost v2.0 &copy; 2026
+        </div>
+    </aside>
+
+    <main class="flex-1 p-6 md:p-10 overflow-y-auto">
+
+        <section id="page1" class="page-section">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-slate-900">Calculadora de Costos Láser</h1>
+                <p class="text-slate-500">Cotizaciones precisas para tu taller</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-[#F8FAFC] border border-slate-100 p-6 rounded-2xl flex flex-col justify-between transition-all hover:shadow-md">
+                    <div>
+                        <div class="p-3 bg-blue-100 text-[#3B82F6] w-12 h-12 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="box" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Láser CO2</h3>
+                        <p class="text-sm text-slate-500 mb-6">Ideal para corte y grabado de acrílicos, madera, MDF y telas.</p>
+                    </div>
+                    <button onclick="selectTech('Láser CO2')" class="w-full bg-[#1E40AF] text-white py-2.5 rounded-xl font-medium transition-colors hover:bg-blue-800">Seleccionar</button>
+                </div>
+                <div class="bg-[#F8FAFC] border border-slate-100 p-6 rounded-2xl flex flex-col justify-between transition-all hover:shadow-md">
+                    <div>
+                        <div class="p-3 bg-blue-100 text-[#3B82F6] w-12 h-12 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="cpu" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Láser de Fibra</h3>
+                        <p class="text-sm text-slate-500 mb-6">Alta velocidad y precisión extrema para metales y plásticos duros.</p>
+                    </div>
+                    <button onclick="selectTech('Láser de Fibra')" class="w-full bg-[#1E40AF] text-white py-2.5 rounded-xl font-medium transition-colors hover:bg-blue-800">Seleccionar</button>
+                </div>
+                <div class="bg-[#F8FAFC] border border-slate-100 p-6 rounded-2xl flex flex-col justify-between transition-all hover:shadow-md">
+                    <div>
+                        <div class="p-3 bg-blue-100 text-[#3B82F6] w-12 h-12 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="component" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Láser Diodo</h3>
+                        <p class="text-sm text-slate-500 mb-6">Compacto y eficiente, óptimo para grabados ligeros y proyectos pequeños.</p>
+                    </div>
+                    <button onclick="selectTech('Láser Diodo')" class="w-full bg-[#1E40AF] text-white py-2.5 rounded-xl font-medium transition-colors hover:bg-blue-800">Seleccionar</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="page2" class="page-section hidden">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-slate-900">Dashboard de Cotización</h1>
+                <p class="text-slate-500">Tecnología seleccionada: <span id="active-tech" class="font-semibold text-[#1E40AF]">Ninguna</span></p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="space-y-5">
+                    <h2 class="text-xl font-bold text-slate-900">Parámetros de Entrada</h2>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-1">Ancho (cm)</label>
+                            <input type="number" id="in-ancho" value="10" class="w-full p-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-[#3B82F6]">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-1">Alto (cm)</label>
+                            <input type="number" id="in-alto" value="10" class="w-full p-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-[#3B82F6]">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-1">Tiempo (min)</label>
+                            <input type="number" id="in-tiempo" value="15" class="w-full p-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-[#3B82F6]">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-1">Cantidad</label>
+                            <input type="number" id="in-cantidad" value="1" class="w-full p-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-[#3B82F6]">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-1">Seleccionar Material</label>
+                        <select id="in-material" class="w-full p-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-[#3B82F6]"></select>
+                    </div>
+
+                    <div class="flex items-center justify-between p-3 bg-[#F8FAFC] rounded-xl">
+                        <span class="text-sm font-medium text-slate-600">¿Diseño Propio del Cliente?</span>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="in-diseno-propio" onchange="toggleDisenoField()" class="sr-only peer">
+                            <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#3B82F6]"></div>
+                        </label>
+                    </div>
+
+                    <div id="wrapper-tarifa-diseno">
+                        <label class="block text-sm font-medium text-slate-600 mb-1">Tarifa de Diseño ($)</label>
+                        <input type="number" id="in-tarifa-diseno" value="5.00" class="w-full p-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-[#3B82F6]">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-1">Tarifa por Minuto de Operación ($)</label>
+                        <input type="number" id="in-tarifa-operacion" value="0.5000" step="0.0001" class="w-full p-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-[#3B82F6] font-medium text-slate-900 bg-white">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="text-sm font-medium text-slate-600">Margen de Ganancia (%)</label>
+                            <span id="display-margen" class="text-sm font-bold text-[#1E40AF]">50%</span>
+                        </div>
+                        <input type="range" id="in-margen" min="0" max="300" value="50" oninput="document.getElementById('display-margen').innerText = this.value + '%'" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#1E40AF]">
+                    </div>
+
+                    <button onclick="calcularCostos()" class="w-full bg-[#1E40AF] text-white py-3 rounded-xl font-semibold tracking-wide transition-colors hover:bg-blue-800">CALCULAR</button>
+                </div>
+
+                <div class="bg-[#F8FAFC] border border-slate-200 rounded-2xl flex flex-col justify-between shadow-sm overflow-hidden h-fit">
+                    <div class="p-6 space-y-4">
+                        <h3 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">Desglose de Costos (Por Unidad)</h3>
+                        
+                        <div class="flex justify-between text-sm">
+                            <span class="text-slate-500">Costo Material:</span>
+                            <span id="out-material" class="font-medium text-slate-900">$0.00</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-slate-500">Costo Energía:</span>
+                            <span id="out-energia" class="font-medium text-slate-900">$0.00</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-slate-500">Desgaste Máquina:</span>
+                            <span id="out-desgaste" class="font-medium text-slate-900">$0.00</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-slate-500">Gastos Fijos Proporcionales:</span>
+                            <span id="out-fijos" class="font-medium text-slate-900">$0.00</span>
+                        </div>
+                        <div class="flex justify-between text-sm border-b border-slate-200 pb-3">
+                            <span class="text-slate-500">Costo de Mano de Obra / Tiempo:</span>
+                            <span id="out-mano-obra" class="font-medium text-slate-900">$0.00</span>
+                        </div>
+                        
+                        <div class="flex justify-between text-sm font-semibold text-slate-700 bg-slate-100 p-2 rounded-lg">
+                            <span>Costo de Producción Neto:</span>
+                            <span id="out-produccion-total">$0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#1E40AF] p-5 text-white flex justify-between items-center">
+                        <span class="text-sm font-medium tracking-wider uppercase opacity-90">Total con Margen</span>
+                        <span id="out-total" class="text-2xl font-bold">$0.00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page3" class="page-section hidden">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-slate-900">Gestión de Inventario</h1>
+                <p class="text-slate-500">Base de datos de materiales e insumos</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="bg-[#F8FAFC] border border-slate-200 p-5 rounded-2xl h-fit space-y-4">
+                    <h3 id="inv-form-title" class="font-bold text-slate-900">Registrar Nuevo Material</h3>
+                    <input type="hidden" id="inv-id"> <div>
+                        <label class="block text-xs font-medium text-slate-500 mb-1">Nombre</label>
+                        <input type="text" id="inv-nombre" placeholder="Ej: Acrílico Espejo" class="w-full p-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#3B82F6]">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-500 mb-1">Ancho Plancha (cm)</label>
+                            <input type="number" id="inv-ancho" placeholder="90" class="w-full p-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#3B82F6]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-500 mb-1">Largo Plancha (cm)</label>
+                            <input type="number" id="inv-largo" placeholder="60" class="w-full p-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#3B82F6]">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-500 mb-1">Espesor (mm)</label>
+                            <input type="number" id="inv-espesor" placeholder="3" class="w-full p-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#3B82F6]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-500 mb-1">Precio Compra ($)</label>
+                            <input type="number" id="inv-precio" placeholder="45.00" class="w-full p-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#3B82F6]">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-500 mb-1">% Desperdicio Estimado</label>
+                        <input type="number" id="inv-desperdicio" placeholder="10" class="w-full p-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#3B82F6]">
+                    </div>
+                    <div class="flex gap-2">
+                        <button id="btn-save-material" onclick="addMaterial()" class="flex-1 bg-[#3B82F6] text-white py-2 rounded-xl font-medium text-sm transition-colors hover:bg-blue-600">+ Añadir al Inventario</button>
+                        <button id="btn-cancel-edit" onclick="cancelEdit()" class="hidden bg-slate-200 text-slate-600 px-3 py-2 rounded-xl font-medium text-sm hover:bg-slate-300">Cancelar</button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 overflow-x-auto border border-slate-200 rounded-2xl">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-[#F8FAFC] text-slate-600 border-b border-slate-200">
+                            <tr>
+                                <th class="p-4 font-semibold">Material</th>
+                                <th class="p-4 font-semibold">Dimensiones</th>
+                                <th class="p-4 font-semibold">Espesor</th>
+                                <th class="p-4 font-semibold">Costo cm²</th>
+                                <th class="p-4 font-semibold text-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-materiales" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="page4" class="page-section hidden">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-slate-900">Configuración de Negocio</h1>
+                <p class="text-slate-500">Establece las métricas fijas de costos de tu taller</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
+                <div class="bg-[#F8FAFC] p-6 rounded-2xl border border-slate-100 space-y-4">
+                    <h3 class="text-lg font-bold text-slate-900 border-b pb-2 flex items-center gap-2">
+                        <i data-lucide="building-2" class="w-5 h-5 text-[#3B82F6]"></i> Gastos del Taller
+                    </h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-1">Horas Operativas / Mes</label>
+                            <input type="number" id="cfg-horas" value="160" class="w-full p-2 border border-slate-200 rounded-xl">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-1">Salarios Mensuales ($)</label>
+                            <input type="number" id="cfg-salarios" value="408.80" class="w-full p-2 border border-slate-200 rounded-xl">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-1">Mantenimiento Mensual ($)</label>
+                            <input type="number" id="cfg-mantenimiento" value="50" class="w-full p-2 border border-slate-200 rounded-xl">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-1">Renta y Otros Gastos ($)</label>
+                            <input type="number" id="cfg-renta" value="150" class="w-full p-2 border border-slate-200 rounded-xl">
+                        </div>
+                    </div>
+                    
+                    <div class="p-4 bg-blue-50/50 rounded-xl border border-blue-100 space-y-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-800 flex items-center gap-1">
+                            <i data-lucide="plug" class="w-4 h-4"></i> Configuración de Recibo Eléctrico
+                        </span>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 mb-1">Monto Total Recibo ($)</label>
+                                <input type="number" id="cfg-recibo-monto" value="80.00" class="w-full p-2 border border-slate-200 rounded-xl bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 mb-1">Consumo Total (kWh)</label>
+                                <input type="number" id="cfg-recibo-kwh" value="400" class="w-full p-2 border border-slate-200 rounded-xl bg-white">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-[#F8FAFC] p-6 rounded-2xl border border-slate-100 space-y-4">
+                    <h3 class="text-lg font-bold text-slate-900 border-b pb-2 flex items-center gap-2">
+                        <i data-lucide="box" class="w-5 h-5 text-[#3B82F6]"></i> Amortización de Máquina
+                    </h3>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-1">Costo de Tubo / Repuesto Láser ($)</label>
+                        <input type="number" id="cfg-tubo-costo" value="350" class="w-full p-2 border border-slate-200 rounded-xl">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-1">Vida Útil (Horas)</label>
+                            <input type="number" id="cfg-tubo-vida" value="2500" class="w-full p-2 border border-slate-200 rounded-xl">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-1">Consumo Máquina (kW)</label>
+                            <input type="number" id="cfg-consumo-kw" value="1.5" step="0.1" class="w-full p-2 border border-slate-200 rounded-xl">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fixed bottom-6 left-0 md:left-64 right-0 flex justify-center px-6">
+                <button onclick="saveConfiguration()" class="w-full max-w-md bg-[#1E40AF] text-white py-3 rounded-xl font-semibold shadow-lg hover:bg-blue-800 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="save" class="w-5 h-5"></i> Actualizar Configuración Base
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // BASE DE DATOS INICIAL DE RESPALDO (Por si LocalStorage está vacío)
+        const inventarioPredeterminado = [
+            { id: 1, nombre: "MDF 3mm", ancho: 90, largo: 60, espesor: 3, precio: 3.50, desperdicio: 10 },
+            { id: 2, nombre: "Acrílico Transparente 3mm", ancho: 90, largo: 60, espesor: 3, precio: 22.00, desperdicio: 5 }
+        ];
+
+        const configPredeterminada = {
+            horasMes: 160,
+            salarios: 408.80,
+            mantenimiento: 50,
+            renta: 150,
+            reciboMonto: 80,
+            reciboKwh: 400,
+            tuboCosto: 350,
+            tuboVida: 2500,
+            consumoKw: 1.5
+        };
+
+        // CARGAR DATOS DESDE LOCALSTORAGE O USAR PREDETERMINADOS
+        let inventario = JSON.parse(localStorage.getItem('laserCost_inventario')) || inventarioPredeterminado;
+        let config = JSON.parse(localStorage.getItem('laserCost_config')) || configPredeterminada;
+
+        window.onload = function() {
+            lucide.createIcons();
+            applyConfigToInputs(); // Cargar la configuración visualmente en la pestaña 4
+            renderInventario();
+            updateMaterialDropdown();
+            calcularTarifaMinutoSugerida();
+        };
+
+        // ENLAZAR VALORES DE CONFIGURACIÓN A LOS INPUTS HTML
+        function applyConfigToInputs() {
+            document.getElementById('cfg-horas').value = config.horasMes;
+            document.getElementById('cfg-salarios').value = config.salarios;
+            document.getElementById('cfg-mantenimiento').value = config.mantenimiento;
+            document.getElementById('cfg-renta').value = config.renta;
+            document.getElementById('cfg-recibo-monto').value = config.reciboMonto;
+            document.getElementById('cfg-recibo-kwh').value = config.reciboKwh;
+            document.getElementById('cfg-tubo-costo').value = config.tuboCosto;
+            document.getElementById('cfg-tubo-vida').value = config.tuboVida;
+            document.getElementById('cfg-consumo-kw').value = config.consumoKw;
+        }
+
+        // NAVEGACIÓN ENTRE PÁGINAS
+        function switchPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => section.classList.add('hidden'));
+            document.getElementById(pageId).classList.remove('hidden');
+
+            const pages = ['page1', 'page2', 'page3', 'page4'];
+            pages.forEach(p => {
+                const btn = document.getElementById(`btn-${p}`);
+                if (p === pageId) {
+                    btn.className = "w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all text-[#3B82F6] bg-blue-50";
+                } else {
+                    btn.className = "w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all text-slate-600 hover:bg-slate-100";
+                }
+            });
+        }
+
+        function selectTech(techName) {
+            document.getElementById('active-tech').innerText = techName;
+            switchPage('page2');
+        }
+
+        function toggleDisenoField() {
+            const propio = document.getElementById('in-diseno-propio').checked;
+            document.getElementById('wrapper-tarifa-diseno').style.display = propio ? 'none' : 'block';
+        }
+
+        // CONTROL DE INVENTARIO Y CRUD CON PERSISTENCIA
+        function renderInventario() {
+            const tbody = document.getElementById('tabla-materiales');
+            tbody.innerHTML = '';
+            inventario.forEach(mat => {
+                const area = mat.ancho * mat.largo;
+                const costoCm2 = (mat.precio / area).toFixed(4);
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="p-4 font-medium text-slate-900">${mat.nombre}</td>
+                        <td class="p-4 text-slate-500">${mat.ancho}x${mat.largo} cm</td>
+                        <td class="p-4 text-slate-500">${mat.espesor} mm</td>
+                        <td class="p-4 text-slate-900 font-medium">$${costoCm2}</td>
+                        <td class="p-4 text-center flex justify-center gap-2">
+                            <button onclick="startEditMaterial(${mat.id})" class="text-blue-500 hover:text-blue-700 p-1"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
+                            <button onclick="deleteMaterial(${mat.id})" class="text-red-500 hover:text-red-700 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+            lucide.createIcons();
+        }
+
+        function updateMaterialDropdown() {
+            const select = document.getElementById('in-material');
+            select.innerHTML = '';
+            inventario.forEach(mat => {
+                select.innerHTML += `<option value="${mat.id}">${mat.nombre} ($${mat.precio.toFixed(2)})</option>`;
+            });
+        }
+
+        // GUARDAR / AGREGAR O EDITAR MATERIAL
+        function addMaterial() {
+            const idInput = document.getElementById('inv-id').value;
+            const nombre = document.getElementById('inv-nombre').value;
+            const ancho = parseFloat(document.getElementById('inv-ancho').value);
+            const largo = parseFloat(document.getElementById('inv-largo').value);
+            const espesor = parseFloat(document.getElementById('inv-espesor').value) || 0;
+            const precio = parseFloat(document.getElementById('inv-precio').value);
+            const desperdicio = parseFloat(document.getElementById('inv-desperdidio')?.value || document.getElementById('inv-desperdicio')?.value) || 0;
+
+            if (!nombre || !ancho || !largo || !precio) return alert("Por favor, llena los campos requeridos.");
+
+            if (idInput) {
+                // Modo Edición: Actualizar el material existente
+                inventario = inventario.map(m => m.id == idInput ? { id: m.id, nombre, ancho, largo, espesor, precio, desperdicio } : m);
+                cancelEdit();
+            } else {
+                // Modo Creación: Añadir nuevo material
+                inventario.push({ id: Date.now(), nombre, ancho, largo, espesor, precio, desperdicio });
+            }
+
+            // Guardar base de datos en LocalStorage
+            localStorage.setItem('laserCost_inventario', JSON.stringify(inventario));
+
+            renderInventario();
+            updateMaterialDropdown();
+            clearInventoryInputs();
+        }
+
+        // CARGAR DATOS EN EL FORMULARIO PARA EDITAR
+        function startEditMaterial(id) {
+            const mat = inventario.find(m => m.id === id);
+            if (!mat) return;
+
+            document.getElementById('inv-id').value = mat.id;
+            document.getElementById('inv-nombre').value = mat.nombre;
+            document.getElementById('inv-ancho').value = mat.ancho;
+            document.getElementById('inv-largo').value = mat.largo;
+            document.getElementById('inv-espesor').value = mat.espesor;
+            document.getElementById('inv-precio').value = mat.precio;
+            
+            const despField = document.getElementById('inv-desperdidio') || document.getElementById('inv-desperdicio');
+            if(despField) despField.value = mat.desperdicio;
+
+            // Cambiar UI del formulario para reflejar la edición
+            document.getElementById('inv-form-title').innerText = "Editar Material";
+            document.getElementById('btn-save-material').innerText = "Actualizar Cambios";
+            document.getElementById('btn-cancel-edit').classList.remove('hidden');
+        }
+
+        function cancelEdit() {
+            document.getElementById('inv-id').value = '';
+            document.getElementById('inv-form-title').innerText = "Registrar Nuevo Material";
+            document.getElementById('btn-save-material').innerText = "+ Añadir al Inventario";
+            document.getElementById('btn-cancel-edit').add('hidden');
+            clearInventoryInputs();
+        }
+
+        function clearInventoryInputs() {
+            document.getElementById('inv-nombre').value = '';
+            document.getElementById('inv-ancho').value = '';
+            document.getElementById('inv-largo').value = '';
+            document.getElementById('inv-espesor').value = '';
+            document.getElementById('inv-precio').value = '';
+            const despField = document.getElementById('inv-desperdidio') || document.getElementById('inv-desperdicio');
+            if(despField) despField.value = '';
+        }
+
+        function deleteMaterial(id) {
+            if(!confirm("¿Estás seguro de eliminar este material del inventario?")) return;
+            inventario = inventario.filter(m => m.id !== id);
+            localStorage.setItem('laserCost_inventario', JSON.stringify(inventario));
+            renderInventario();
+            updateMaterialDropdown();
+        }
+
+        // CONTROL DE CONFIGURACIÓN DEL NEGOCIO
+        function calcularTarifaMinutoSugerida() {
+            const minutosTotales = config.horasMes * 60;
+            const gastosFijos = config.salarios + config.mantenimiento + config.renta;
+            const tarifaSugerida = gastosFijos / minutosTotales;
+            document.getElementById('in-tarifa-operacion').value = tarifaSugerida.toFixed(4);
+        }
+
+        function saveConfiguration() {
+            config.horasMes = parseFloat(document.getElementById('cfg-horas').value) || 160;
+            config.salarios = parseFloat(document.getElementById('cfg-salarios').value) || 408.80;
+            config.mantenimiento = parseFloat(document.getElementById('cfg-mantenimiento').value) || 0;
+            config.renta = parseFloat(document.getElementById('cfg-renta').value) || 0;
+            config.reciboMonto = parseFloat(document.getElementById('cfg-recibo-monto').value) || 0;
+            config.reciboKwh = parseFloat(document.getElementById('cfg-recibo-kwh').value) || 1;
+            config.tuboCosto = parseFloat(document.getElementById('cfg-tubo-costo').value) || 0;
+            config.tuboVida = parseFloat(document.getElementById('cfg-tubo-vida').value) || 1;
+            config.consumoKw = parseFloat(document.getElementById('cfg-consumo-kw').value) || 0;
+
+            // Guardar configuración en LocalStorage
+            localStorage.setItem('laserCost_config', JSON.stringify(config));
+
+            calcularTarifaMinutoSugerida();
+            alert("¡Configuración base guardada en tu navegador! El input operativo ha sido actualizado.");
+            switchPage('page2');
+        }
+
+        // NÚCLEO DE CÁLCULO DE COTIZACIONES
+        function calcularCostos() {
+            const ancho = parseFloat(document.getElementById('in-ancho').value) || 0;
+            const alto = parseFloat(document.getElementById('in-alto').value) || 0;
+            const tiempo = parseFloat(document.getElementById('in-tiempo').value) || 0;
+            const cantidad = parseInt(document.getElementById('in-cantidad').value) || 1;
+            const materialId = parseInt(document.getElementById('in-material').value);
+            const disenoPropio = document.getElementById('in-diseno-propio').checked;
+            const tarifaDisenoInput = parseFloat(document.getElementById('in-tarifa-diseno').value) || 0;
+            const tarifaOperacion = parseFloat(document.getElementById('in-tarifa-operacion').value) || 0;
+            const margen = parseFloat(document.getElementById('in-margen').value) || 0;
+
+            let costoMaterialIndividual = 0;
+            const material = inventario.find(m => m.id === materialId);
+            if (material) {
+                const areaPlancha = material.ancho * material.largo;
+                const costoCm2Base = material.precio / areaPlancha;
+                const factorDesperdicio = 1 + (material.desperdidio || material.desperdicio || 0) / 100;
+                const areaPieza = ancho * alto;
+                costoMaterialIndividual = areaPieza * costoCm2Base * factorDesperdicio;
+            }
+
+            const costoKwh = config.reciboMonto / config.reciboKwh;
+            const consumoKwMinuto = config.consumoKw / 60;
+            const costoEnergiaIndividual = tiempo * consumoKwMinuto * costoKwh;
+
+            const desgastePorMinuto = config.tuboCosto / (config.tuboVida * 60);
+            const costoDesgasteIndividual = tiempo * desgastePorMinuto;
+
+            const minutosMes = config.horasMes * 60;
+            const gastosFijosTotales = config.mantenimiento + config.renta;
+            const fijosPorMinuto = gastosFijosTotales / minutosMes;
+            const costoFijosIndividual = tiempo * fijosPorMinuto;
+
+            const manoObraIndividual = tiempo * tarifaOperacion;
+
+            const costoProduccionNetoUnidad = costoMaterialIndividual + costoEnergiaIndividual + costoDesgasteIndividual + costoFijosIndividual + manoObraIndividual;
+            let costoLoteTotal = costoProduccionNetoUnidad * cantidad;
+
+            if (!disenoPropio) {
+                costoLoteTotal += tarifaDisenoInput;
+            }
+
+            const produccionNetoFinalPorUnidad = costoLoteTotal / cantidad;
+            const precioVentaFinalPorUnidad = produccionNetoFinalPorUnidad * (1 + (margen / 100));
+
+            document.getElementById('out-material').innerText = `$${costoMaterialIndividual.toFixed(2)}`;
+            document.getElementById('out-energia').innerText = `$${costoEnergiaIndividual.toFixed(3)}`;
+            document.getElementById('out-desgaste').innerText = `$${costoDesgasteIndividual.toFixed(3)}`;
+            document.getElementById('out-fijos').innerText = `$${costoFijosIndividual.toFixed(3)}`;
+            document.getElementById('out-mano-obra').innerText = `$${manoObraIndividual.toFixed(2)}`;
+            document.getElementById('out-produccion-total').innerText = `$${produccionNetoFinalPorUnidad.toFixed(2)}`;
+            
+            const totalLoteConMargen = precioVentaFinalPorUnidad * cantidad;
+            document.getElementById('out-total').innerText = `$${totalLoteConMargen.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>
